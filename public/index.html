@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Znalostný systém AQ11 - Klasifikácia pacienta</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <span class="pill">Algoritmus AQ11</span>
+      <h1>Klasifikácia pacienta</h1>
+      <p class="subtitle">Predikcia konzumácie alkoholu (DRK_YN) na základe odvodených pravidiel</p>
+    </header>
+
+    <!-- Dvojstĺpcové rozloženie -->
+    <div class="layout-grid">
+      <!-- ĽAVÁ STRANA: Vstupné polia -->
+      <section class="card">
+        <h2 class="card-title">Vstupné údaje pacienta</h2>
+        <form id="patient-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="sex">Pohlavie</label>
+              <select id="sex" required>
+                <option value="Muz">Muž</option>
+                <option value="Zena">Žena</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="age">Vek (roky)</label>
+              <input type="number" id="age" min="15" max="100" placeholder="napr. 42" required />
+            </div>
+
+            <div class="form-group">
+              <label for="gamma_gtp">γ-GTP (IU/L)</label>
+              <input type="number" step="0.1" id="gamma_gtp" placeholder="napr. 45" required />
+            </div>
+
+            <div class="form-group">
+              <label for="hemoglobin">Hemoglobín (g/dL)</label>
+              <input type="number" step="0.1" id="hemoglobin" placeholder="napr. 14.5" required />
+            </div>
+
+            <div class="form-group">
+              <label for="triglyceride">Triglyceridy (mg/dL)</label>
+              <input type="number" step="0.1" id="triglyceride" placeholder="napr. 160" required />
+            </div>
+
+            <div class="form-group">
+              <label for="smk">Fajčenie</label>
+              <select id="smk" required>
+                <option value="1">1 - Nefajčiar</option>
+                <option value="2">2 - Bývalý fajčiar</option>
+                <option value="3">3 - Aktívny fajčiar</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn">Vyhodnotiť profil pacienta</button>
+        </form>
+      </section>
+
+      <!-- PRAVÁ STRANA: Sprievodca a popis parametrov -->
+      <aside class="card guide-card">
+        <h2 class="card-title">Vysvetlenie parametrov</h2>
+        <div class="param-list">
+          <div class="param-card">
+            <div class="param-header">
+              <span class="param-name">Vek</span>
+              <span class="badge-cat">3 kategórie</span>
+            </div>
+            <p class="param-desc">Zohľadňuje sociálne návyky a rýchlosť pečeňového metabolizmu.</p>
+            <div class="param-ranges">
+              <span><strong>Mladý:</strong> &lt; 35 r.</span>
+              <span><strong>Stredný:</strong> 35 – 54 r.</span>
+              <span><strong>Starší:</strong> &ge; 55 r.</span>
+            </div>
+          </div>
+
+          <div class="param-card">
+            <div class="param-header">
+              <span class="param-name">γ-GTP (Gama-GT)</span>
+              <span class="badge-cat">IU/L</span>
+            </div>
+            <p class="param-desc">Kľúčový biomarker zaťaženia pečene. Alkohol prudko stimuluje jeho tvorbu.</p>
+            <div class="param-ranges">
+              <span><strong>Normálna:</strong> &le; 30</span>
+              <span><strong>Zvýšená:</strong> 31 – 60</span>
+              <span><strong>Vysoká:</strong> &gt; 60</span>
+            </div>
+          </div>
+
+          <div class="param-card">
+            <div class="param-header">
+              <span class="param-name">Hemoglobín</span>
+              <span class="badge-cat">g/dL</span>
+            </div>
+            <p class="param-desc">Červené krvné farbivo. Alkohol narúša tvorbu erytrocytov v kostnej dreni.</p>
+            <div class="param-ranges">
+              <span><strong>Nízky:</strong> &lt; 13.0</span>
+              <span><strong>Normálny:</strong> 13.0 – 15.5</span>
+              <span><strong>Vysoký:</strong> &gt; 15.5</span>
+            </div>
+          </div>
+
+          <div class="param-card">
+            <div class="param-header">
+              <span class="param-name">Triglyceridy</span>
+              <span class="badge-cat">mg/dL</span>
+            </div>
+            <p class="param-desc">Tukové zásoby v krvi. Alkohol potláča spaľovanie tukov a vedie k ich hromadeniu.</p>
+            <div class="param-ranges">
+              <span><strong>Normálne:</strong> &lt; 150</span>
+              <span><strong>Hraničné:</strong> 150 – 200</span>
+              <span><strong>Vysoké:</strong> &gt; 200</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- SPODNÁ ČASŤ: Výsledok vyhodnotenia -->
+    <div id="result-card" class="card result-card hidden">
+      <h2>Záver znalostného systému</h2>
+      <div id="status-badge" class="badge"></div>
+
+      <div class="profile-summary">
+        <h3>Diskretizovaný profil pacienta</h3>
+        <div id="discretized-grid" class="chips-grid"></div>
+      </div>
+
+      <h3>Uplatnené pravidlá (<span id="rules-count">0</span>):</h3>
+      <ul id="rules-list" class="rules-list"></ul>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

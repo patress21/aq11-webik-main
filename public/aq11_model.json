@@ -1,0 +1,1248 @@
+{
+  "features": [
+    "sex",
+    "age",
+    "gamma_GTP",
+    "hemoglobin",
+    "triglyceride",
+    "SMK_stat_type_cd"
+  ],
+  "target": "DRK_YN",
+  "default_class": "Y",
+  "rules": [
+    {
+      "class": "Y",
+      "weight": 31,
+      "conditions": {
+        "gamma_GTP": [
+          "vysoka"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar",
+          "nefajciar"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "normalne"
+        ],
+        "age": [
+          "mlady",
+          "stredny"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 31,
+      "conditions": {
+        "age": [
+          "mlady",
+          "starsi"
+        ],
+        "gamma_GTP": [
+          "vysoka"
+        ],
+        "sex": [
+          "Muz"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 29,
+      "conditions": {
+        "gamma_GTP": [
+          "vysoka"
+        ],
+        "triglyceride": [
+          "hranicne"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 28,
+      "conditions": {
+        "age": [
+          "mlady",
+          "starsi"
+        ],
+        "gamma_GTP": [
+          "vysoka"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar",
+          "nefajciar"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "vysoke"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 27,
+      "conditions": {
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "vysoke"
+        ],
+        "hemoglobin": [
+          "normalny",
+          "vysoky"
+        ],
+        "age": [
+          "mlady",
+          "starsi"
+        ],
+        "sex": [
+          "Muz"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "fajciar"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 24,
+      "conditions": {
+        "gamma_GTP": [
+          "normalna"
+        ],
+        "age": [
+          "mlady",
+          "starsi"
+        ],
+        "triglyceride": [
+          "normalne"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 21,
+      "conditions": {
+        "gamma_GTP": [
+          "normalna"
+        ],
+        "hemoglobin": [
+          "nizky",
+          "normalny"
+        ],
+        "triglyceride": [
+          "normalne",
+          "vysoke"
+        ],
+        "age": [
+          "starsi",
+          "stredny"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar",
+          "nefajciar"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 21,
+      "conditions": {
+        "gamma_GTP": [
+          "normalna"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "fajciar"
+        ],
+        "hemoglobin": [
+          "normalny"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "normalne"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 21,
+      "conditions": {
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "vysoke"
+        ],
+        "hemoglobin": [
+          "vysoky"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "fajciar"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 18,
+      "conditions": {
+        "triglyceride": [
+          "normalne"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "nefajciar"
+        ],
+        "gamma_GTP": [
+          "zvysena"
+        ],
+        "age": [
+          "starsi",
+          "stredny"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 18,
+      "conditions": {
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "triglyceride": [
+          "vysoke"
+        ],
+        "hemoglobin": [
+          "normalny",
+          "vysoky"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar",
+          "nefajciar"
+        ],
+        "age": [
+          "mlady",
+          "stredny"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 15,
+      "conditions": {
+        "hemoglobin": [
+          "nizky",
+          "vysoky"
+        ],
+        "age": [
+          "starsi",
+          "stredny"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "zvysena"
+        ],
+        "triglyceride": [
+          "normalne"
+        ],
+        "sex": [
+          "Muz"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 15,
+      "conditions": {
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar",
+          "nefajciar"
+        ],
+        "triglyceride": [
+          "hranicne"
+        ],
+        "hemoglobin": [
+          "nizky",
+          "vysoky"
+        ],
+        "age": [
+          "starsi",
+          "stredny"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 15,
+      "conditions": {
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar"
+        ],
+        "sex": [
+          "Zena"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "vysoke"
+        ],
+        "age": [
+          "mlady",
+          "starsi"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 15,
+      "conditions": {
+        "hemoglobin": [
+          "nizky",
+          "vysoky"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "vysoke"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar"
+        ],
+        "sex": [
+          "Muz"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 14,
+      "conditions": {
+        "hemoglobin": [
+          "vysoky"
+        ],
+        "triglyceride": [
+          "vysoke"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 13,
+      "conditions": {
+        "sex": [
+          "Muz"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "vysoke"
+        ],
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar",
+          "nefajciar"
+        ],
+        "age": [
+          "mlady",
+          "stredny"
+        ],
+        "hemoglobin": [
+          "nizky",
+          "normalny"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 12,
+      "conditions": {
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar"
+        ],
+        "hemoglobin": [
+          "nizky"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "normalne"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "zvysena"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 12,
+      "conditions": {
+        "age": [
+          "starsi"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "fajciar"
+        ],
+        "hemoglobin": [
+          "normalny",
+          "vysoky"
+        ],
+        "triglyceride": [
+          "hranicne"
+        ],
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 11,
+      "conditions": {
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar"
+        ],
+        "hemoglobin": [
+          "nizky",
+          "vysoky"
+        ],
+        "age": [
+          "mlady"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 11,
+      "conditions": {
+        "age": [
+          "mlady"
+        ],
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "SMK_stat_type_cd": [
+          "nefajciar"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "vysoke"
+        ],
+        "hemoglobin": [
+          "nizky",
+          "normalny"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 10,
+      "conditions": {
+        "age": [
+          "starsi"
+        ],
+        "SMK_stat_type_cd": [
+          "nefajciar"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "zvysena"
+        ],
+        "hemoglobin": [
+          "normalny"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 10,
+      "conditions": {
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar"
+        ],
+        "age": [
+          "starsi",
+          "stredny"
+        ],
+        "hemoglobin": [
+          "normalny"
+        ],
+        "sex": [
+          "Muz"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 10,
+      "conditions": {
+        "age": [
+          "starsi"
+        ],
+        "gamma_GTP": [
+          "vysoka"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 10,
+      "conditions": {
+        "gamma_GTP": [
+          "vysoka"
+        ],
+        "sex": [
+          "Zena"
+        ],
+        "triglyceride": [
+          "normalne",
+          "vysoke"
+        ],
+        "hemoglobin": [
+          "nizky",
+          "vysoky"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "nefajciar"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 10,
+      "conditions": {
+        "hemoglobin": [
+          "nizky",
+          "vysoky"
+        ],
+        "triglyceride": [
+          "vysoke"
+        ],
+        "gamma_GTP": [
+          "zvysena"
+        ],
+        "age": [
+          "mlady",
+          "starsi"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 10,
+      "conditions": {
+        "age": [
+          "mlady"
+        ],
+        "sex": [
+          "Zena"
+        ],
+        "triglyceride": [
+          "vysoke"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 9,
+      "conditions": {
+        "gamma_GTP": [
+          "normalna"
+        ],
+        "triglyceride": [
+          "hranicne"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "nefajciar"
+        ],
+        "hemoglobin": [
+          "nizky",
+          "vysoky"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 9,
+      "conditions": {
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "fajciar"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "vysoke"
+        ],
+        "hemoglobin": [
+          "normalny",
+          "vysoky"
+        ],
+        "age": [
+          "stredny"
+        ],
+        "gamma_GTP": [
+          "vysoka"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 9,
+      "conditions": {
+        "hemoglobin": [
+          "nizky",
+          "vysoky"
+        ],
+        "triglyceride": [
+          "vysoke"
+        ],
+        "age": [
+          "mlady",
+          "stredny"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "zvysena"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "fajciar"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 9,
+      "conditions": {
+        "age": [
+          "mlady"
+        ],
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "hemoglobin": [
+          "vysoky"
+        ],
+        "triglyceride": [
+          "normalne",
+          "vysoke"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 8,
+      "conditions": {
+        "sex": [
+          "Zena"
+        ],
+        "hemoglobin": [
+          "normalny"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "normalne"
+        ],
+        "SMK_stat_type_cd": [
+          "nefajciar"
+        ],
+        "age": [
+          "starsi",
+          "stredny"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "zvysena"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 8,
+      "conditions": {
+        "sex": [
+          "Zena"
+        ],
+        "age": [
+          "starsi",
+          "stredny"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "fajciar"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "normalne"
+        ],
+        "gamma_GTP": [
+          "normalna"
+        ],
+        "hemoglobin": [
+          "nizky",
+          "vysoky"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 8,
+      "conditions": {
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "sex": [
+          "Zena"
+        ],
+        "triglyceride": [
+          "normalne",
+          "vysoke"
+        ],
+        "age": [
+          "mlady",
+          "stredny"
+        ],
+        "hemoglobin": [
+          "normalny"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 7,
+      "conditions": {
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar"
+        ],
+        "triglyceride": [
+          "normalne"
+        ],
+        "age": [
+          "stredny"
+        ],
+        "hemoglobin": [
+          "normalny",
+          "vysoky"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 7,
+      "conditions": {
+        "age": [
+          "mlady"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "normalne"
+        ],
+        "sex": [
+          "Zena"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "zvysena"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 7,
+      "conditions": {
+        "sex": [
+          "Zena"
+        ],
+        "age": [
+          "starsi",
+          "stredny"
+        ],
+        "triglyceride": [
+          "normalne"
+        ],
+        "gamma_GTP": [
+          "zvysena"
+        ],
+        "hemoglobin": [
+          "nizky",
+          "vysoky"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 7,
+      "conditions": {
+        "age": [
+          "mlady"
+        ],
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "SMK_stat_type_cd": [
+          "nefajciar"
+        ],
+        "sex": [
+          "Muz"
+        ],
+        "triglyceride": [
+          "normalne",
+          "vysoke"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 6,
+      "conditions": {
+        "sex": [
+          "Zena"
+        ],
+        "age": [
+          "starsi"
+        ],
+        "triglyceride": [
+          "normalne"
+        ],
+        "gamma_GTP": [
+          "zvysena"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 6,
+      "conditions": {
+        "age": [
+          "mlady",
+          "starsi"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "nefajciar"
+        ],
+        "gamma_GTP": [
+          "zvysena"
+        ],
+        "sex": [
+          "Zena"
+        ],
+        "triglyceride": [
+          "normalne",
+          "vysoke"
+        ],
+        "hemoglobin": [
+          "normalny",
+          "vysoky"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 6,
+      "conditions": {
+        "triglyceride": [
+          "normalne"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "nefajciar"
+        ],
+        "hemoglobin": [
+          "normalny",
+          "vysoky"
+        ],
+        "age": [
+          "starsi"
+        ],
+        "sex": [
+          "Zena"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 6,
+      "conditions": {
+        "age": [
+          "mlady"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar"
+        ],
+        "gamma_GTP": [
+          "vysoka"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 5,
+      "conditions": {
+        "sex": [
+          "Zena"
+        ],
+        "hemoglobin": [
+          "normalny",
+          "vysoky"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar"
+        ],
+        "triglyceride": [
+          "normalne",
+          "vysoke"
+        ],
+        "age": [
+          "starsi",
+          "stredny"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "vysoka"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 5,
+      "conditions": {
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar"
+        ],
+        "age": [
+          "stredny"
+        ],
+        "hemoglobin": [
+          "normalny"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "zvysena"
+        ],
+        "sex": [
+          "Muz"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 5,
+      "conditions": {
+        "age": [
+          "mlady"
+        ],
+        "hemoglobin": [
+          "normalny"
+        ],
+        "SMK_stat_type_cd": [
+          "nefajciar"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "vysoke"
+        ],
+        "sex": [
+          "Zena"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 4,
+      "conditions": {
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "fajciar"
+        ],
+        "age": [
+          "mlady"
+        ],
+        "hemoglobin": [
+          "normalny"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "zvysena"
+        ],
+        "triglyceride": [
+          "normalne"
+        ],
+        "sex": [
+          "Muz"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 4,
+      "conditions": {
+        "age": [
+          "mlady"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "nefajciar"
+        ],
+        "hemoglobin": [
+          "nizky"
+        ],
+        "triglyceride": [
+          "normalne"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "zvysena"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 4,
+      "conditions": {
+        "age": [
+          "mlady",
+          "starsi"
+        ],
+        "triglyceride": [
+          "hranicne"
+        ],
+        "gamma_GTP": [
+          "normalna"
+        ],
+        "SMK_stat_type_cd": [
+          "nefajciar"
+        ],
+        "sex": [
+          "Muz"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 4,
+      "conditions": {
+        "sex": [
+          "Zena"
+        ],
+        "hemoglobin": [
+          "normalny",
+          "vysoky"
+        ],
+        "triglyceride": [
+          "hranicne"
+        ],
+        "age": [
+          "stredny"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar",
+          "nefajciar"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "zvysena"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 3,
+      "conditions": {
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar"
+        ],
+        "triglyceride": [
+          "hranicne",
+          "vysoke"
+        ],
+        "hemoglobin": [
+          "normalny",
+          "vysoky"
+        ],
+        "gamma_GTP": [
+          "vysoka",
+          "zvysena"
+        ],
+        "sex": [
+          "Zena"
+        ],
+        "age": [
+          "stredny"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 3,
+      "conditions": {
+        "triglyceride": [
+          "hranicne"
+        ],
+        "hemoglobin": [
+          "normalny"
+        ],
+        "sex": [
+          "Muz"
+        ],
+        "SMK_stat_type_cd": [
+          "nefajciar"
+        ],
+        "age": [
+          "stredny"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 2,
+      "conditions": {
+        "triglyceride": [
+          "vysoke"
+        ],
+        "gamma_GTP": [
+          "normalna"
+        ],
+        "sex": [
+          "Muz"
+        ],
+        "age": [
+          "mlady",
+          "starsi"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 2,
+      "conditions": {
+        "age": [
+          "mlady"
+        ],
+        "SMK_stat_type_cd": [
+          "byvaly_fajciar",
+          "nefajciar"
+        ],
+        "hemoglobin": [
+          "vysoky"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "zvysena"
+        ],
+        "triglyceride": [
+          "hranicne"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 1,
+      "conditions": {
+        "triglyceride": [
+          "vysoke"
+        ],
+        "age": [
+          "stredny"
+        ],
+        "hemoglobin": [
+          "nizky"
+        ],
+        "SMK_stat_type_cd": [
+          "fajciar"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "vysoka"
+        ]
+      }
+    },
+    {
+      "class": "N",
+      "weight": 1,
+      "conditions": {
+        "triglyceride": [
+          "vysoke"
+        ],
+        "age": [
+          "stredny"
+        ],
+        "hemoglobin": [
+          "nizky"
+        ],
+        "SMK_stat_type_cd": [
+          "nefajciar"
+        ],
+        "gamma_GTP": [
+          "normalna",
+          "zvysena"
+        ]
+      }
+    },
+    {
+      "class": "Y",
+      "weight": 1,
+      "conditions": {
+        "triglyceride": [
+          "hranicne",
+          "normalne"
+        ],
+        "hemoglobin": [
+          "vysoky"
+        ],
+        "sex": [
+          "Zena"
+        ],
+        "SMK_stat_type_cd": [
+          "nefajciar"
+        ],
+        "age": [
+          "starsi",
+          "stredny"
+        ]
+      }
+    }
+  ]
+}
