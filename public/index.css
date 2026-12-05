@@ -1,33 +1,36 @@
 :root {
-  /* Klinická / laboratórna farebná paleta */
-  --bg-clinical: #f1f5f9;       /* Sterilný svetlý podklad */
-  --card-bg: #ffffff;           /* Čistý biely podklad kariet */
-  --card-subtle: #f8fafc;       /* Jemný podklad pre polia a vnútorné panely */
-  --border-color: #cbd5e1;      /* Neutrálne sivé lemovanie */
-  --border-subtle: #e2e8f0;     /* Svetlé oddeľovacie čiary */
-  
-  /* Textové odtiene */
-  --text-main: #0f172a;         /* Tmavosivý hlavný text (vysoký kontrast) */
-  --text-muted: #475569;        /* Neutrálny text popiskov */
-  --text-light: #64748b;        /* Doplnkové informácie */
-  
+  /* Klinická paleta */
+  --bg-clinical: #f1f5f9;
+  --card-bg: #ffffff;
+  --card-subtle: #f8fafc;
+  --border-color: #cbd5e1;
+  --border-subtle: #e2e8f0;
+
+  /* Text */
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-light: #64748b;
+
   /* Medicínske akcenty */
-  --med-blue: #0284c7;          /* Klinická modrá */
+  --med-blue: #0284c7;
   --med-blue-dark: #0369a1;
-  --med-blue-soft: #e0f2fe;     /* Svetlomodré podfarbenie */
-  --med-teal: #0d9488;          /* Laboratórna tyrkysová */
+  --med-blue-soft: #e0f2fe;
+  --med-teal: #0d9488;
   --med-teal-soft: #ccfbf1;
 
-  /* Diagnostické stavy */
-  --alert-danger-bg: #fee2e2;
-  --alert-danger-text: #991b1b;
-  --alert-danger-border: #f87171;
+  /* Diagnostický semafor */
+  --status-ok-bg: #dcfce7;
+  --status-ok-text: #166534;
+  --status-ok-border: #86efac;
 
-  --alert-success-bg: #dcfce7;
-  --alert-success-text: #166534;
-  --alert-success-border: #86efac;
+  --status-warn-bg: #fef3c7;
+  --status-warn-text: #92400e;
+  --status-warn-border: #fcd34d;
 
-  /* Tiene pre sterilný vzhľad */
+  --status-danger-bg: #fee2e2;
+  --status-danger-text: #991b1b;
+  --status-danger-border: #fca5a5;
+
   --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
 }
@@ -42,7 +45,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg-clinical);
   color: var(--text-main);
-  padding: 2.5rem 1.25rem;
+  padding: 2.25rem 1.25rem 3rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -52,18 +55,17 @@ body {
   margin: 0 auto;
 }
 
-/* Hlavička diagnostického systému */
+/* Hlavička */
 .header {
   text-align: center;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
   padding-bottom: 1.25rem;
-  border-bottom: 2px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
   background-color: var(--med-blue-soft);
   color: var(--med-blue-dark);
   border: 1px solid #bae6fd;
@@ -73,15 +75,15 @@ body {
   letter-spacing: 0.08em;
   padding: 0.3rem 0.85rem;
   border-radius: 9999px;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.7rem;
 }
 
 .header h1 {
-  font-size: 2.1rem;
+  font-size: 2rem;
   font-weight: 700;
   color: #0b2545;
   letter-spacing: -0.02em;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.3rem;
 }
 
 .subtitle {
@@ -89,12 +91,12 @@ body {
   font-size: 0.95rem;
 }
 
-/* Hlavný layout */
+/* Dvojstĺpcové rozloženie so zhodnou výškou kariet */
 .layout-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
   gap: 1.5rem;
-  align-items: start;
+  align-items: stretch;
   margin-bottom: 1.75rem;
 }
 
@@ -104,7 +106,6 @@ body {
   }
 }
 
-/* Klinické karty */
 .card {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
@@ -114,24 +115,26 @@ body {
   position: relative;
 }
 
+.form-card {
+  display: flex;
+  flex-direction: column;
+}
+
 .card-title {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-main);
   margin-bottom: 1.25rem;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.55rem;
   border-bottom: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
 }
 
-/* Formulárové polia */
+/* Formulár */
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.4rem;
 }
 
 @media (max-width: 520px) {
@@ -161,7 +164,7 @@ input, select {
   font-size: 0.92rem;
   font-family: inherit;
   outline: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
 input:focus, select:focus {
@@ -174,7 +177,6 @@ input::placeholder {
   color: #94a3b8;
 }
 
-/* Diagnostické tlačidlo */
 .btn {
   width: 100%;
   background-color: var(--med-blue);
@@ -197,7 +199,74 @@ input::placeholder {
   transform: translateY(1px);
 }
 
-/* Pravý panel: Referenčné hodnoty */
+/* Rýchle predvoľby pod formulárom */
+.presets-section {
+  margin-top: auto;
+  padding-top: 1.35rem;
+  border-top: 1px dashed var(--border-subtle);
+}
+
+.presets-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-light);
+  margin-bottom: 0.65rem;
+}
+
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+}
+
+@media (max-width: 520px) {
+  .presets-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.preset-btn {
+  padding: 0.55rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  background: var(--card-subtle);
+  color: var(--text-main);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.preset-healthy:hover {
+  background-color: var(--status-ok-bg);
+  border-color: var(--status-ok-border);
+  color: var(--status-ok-text);
+}
+
+.preset-borderline:hover {
+  background-color: var(--status-warn-bg);
+  border-color: var(--status-warn-border);
+  color: var(--status-warn-text);
+}
+
+.preset-risk:hover {
+  background-color: var(--status-danger-bg);
+  border-color: var(--status-danger-border);
+  color: var(--status-danger-text);
+}
+
+.presets-note {
+  font-size: 0.76rem;
+  color: var(--text-light);
+  line-height: 1.4;
+}
+
+/* Pravý panel: Vysvetlenie parametrov */
 .param-list {
   display: flex;
   flex-direction: column;
@@ -207,9 +276,9 @@ input::placeholder {
 .param-card {
   background: var(--card-subtle);
   border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--med-teal);
   border-radius: 8px;
   padding: 0.75rem 0.95rem;
-  border-left: 3px solid var(--med-teal);
 }
 
 .param-header {
@@ -232,97 +301,182 @@ input::placeholder {
   background-color: var(--med-teal-soft);
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
-  letter-spacing: 0.02em;
 }
 
 .param-desc {
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   color: var(--text-muted);
-  line-height: 1.35;
-  margin-bottom: 0.4rem;
+  line-height: 1.38;
+  margin-bottom: 0.45rem;
 }
 
 .param-ranges {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0.75rem;
-  font-size: 0.74rem;
+  gap: 0.35rem 0.85rem;
+  font-size: 0.75rem;
   color: #475569;
   border-top: 1px dashed var(--border-color);
-  padding-top: 0.35rem;
+  padding-top: 0.38rem;
 }
 
 .param-ranges strong {
-  color: #0f172a;
+  color: var(--text-main);
 }
 
-/* Karta lekárskeho nálezu */
+/* Výsledková karta s čistým horným pásikom */
 .result-card {
-  margin-top: 0.5rem;
-  border-top: 4px solid var(--med-blue);
+  overflow: hidden;
+  padding-top: 2rem;
+}
+
+.result-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: var(--med-blue);
+}
+
+.result-card.result-danger::before {
+  background-color: #dc2626;
+}
+
+.result-card.result-success::before {
+  background-color: #16a34a;
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.4rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .result-card h2 {
   font-size: 1.25rem;
   font-weight: 700;
-  margin-bottom: 0.85rem;
-  color: #0f172a;
+  margin-bottom: 0.75rem;
+  color: var(--text-main);
 }
 
 .result-card h3 {
-  font-size: 0.92rem;
+  font-size: 0.85rem;
   font-weight: 700;
-  margin: 1.25rem 0 0.5rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.65rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.55rem 1.3rem;
+  border-radius: 6px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.badge-danger {
+  background-color: var(--status-danger-bg);
+  color: var(--status-danger-text);
+  border: 1px solid var(--status-danger-border);
+}
+
+.badge-success {
+  background-color: var(--status-ok-bg);
+  color: var(--status-ok-text);
+  border: 1px solid var(--status-ok-border);
+}
+
+/* Váhové skóre Y vs N */
+.score-box {
+  min-width: 280px;
+  flex: 0 1 360px;
+  background: var(--card-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+}
+
+.score-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.78rem;
+}
+
+.score-title {
+  font-weight: 700;
   color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
-/* Nálezové štítky */
-.badge {
-  display: inline-block;
-  padding: 0.55rem 1.35rem;
-  border-radius: 6px;
-  font-size: 1.05rem;
+.score-values {
   font-weight: 700;
-  margin-bottom: 1.25rem;
-  letter-spacing: 0.02em;
+  color: var(--text-main);
 }
 
-.badge-danger {
-  background-color: var(--alert-danger-bg);
-  color: var(--alert-danger-text);
-  border: 1px solid var(--alert-danger-border);
+.score-bar {
+  display: flex;
+  height: 8px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background-color: var(--border-subtle);
+  margin-bottom: 0.4rem;
 }
 
-.badge-success {
-  background-color: var(--alert-success-bg);
-  color: var(--alert-success-text);
-  border: 1px solid var(--alert-success-border);
+.score-fill-y {
+  background-color: #ef4444;
+  transition: width 0.3s ease;
 }
 
-/* Prehľadná mriežka diskretizovaných atribútov */
+.score-fill-n {
+  background-color: #22c55e;
+  transition: width 0.3s ease;
+}
+
+.score-note {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-light);
+}
+
+/* Diskretizovaný profil so semaforovým kódovaním */
+.profile-summary {
+  margin-bottom: 1.5rem;
+}
+
 .chips-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
   gap: 0.65rem;
-  margin-bottom: 1.25rem;
 }
 
 .chip-item {
   background: var(--card-subtle);
   border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--border-color);
   border-radius: 6px;
   padding: 0.6rem 0.8rem;
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.18rem;
 }
 
 .chip-title {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   color: var(--text-light);
-  text-transform: uppercase;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -330,28 +484,181 @@ input::placeholder {
 .chip-value {
   font-size: 0.92rem;
   font-weight: 700;
-  color: #0284c7;
+  color: var(--med-blue-dark);
 }
 
-/* Zoznam aplikovaných pravidiel */
+.chip-neutral {
+  border-left-color: var(--med-blue);
+}
+
+.chip-ok {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+  border-left-color: #16a34a;
+}
+
+.chip-ok .chip-value {
+  color: var(--status-ok-text);
+}
+
+.chip-warn {
+  background-color: #fffbeb;
+  border-color: #fde68a;
+  border-left-color: #d97706;
+}
+
+.chip-warn .chip-value {
+  color: var(--status-warn-text);
+}
+
+.chip-danger {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  border-left-color: #dc2626;
+}
+
+.chip-danger .chip-value {
+  color: var(--status-danger-text);
+}
+
+/* Hlavička pravidiel s prepínačom */
+.rules-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
+.rules-header h3 {
+  margin-bottom: 0;
+}
+
+.toggle-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-bottom: 0;
+  user-select: none;
+}
+
+.toggle-switch input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--med-blue);
+  cursor: pointer;
+}
+
+/* Zoznam pravidiel */
 .rules-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
-.rules-list li {
+.rule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
   background: var(--card-subtle);
   border: 1px solid var(--border-subtle);
   border-left: 3px solid var(--med-blue);
-  padding: 0.6rem 0.85rem;
-  border-radius: 4px;
-  font-size: 0.8rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  padding: 0.7rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
   color: #1e293b;
-  line-height: 1.45;
+  line-height: 1.5;
+}
+
+@media (max-width: 640px) {
+  .rule-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}
+
+.rule-item.rule-y {
+  border-left-color: #ef4444;
+}
+
+.rule-item.rule-n {
+  border-left-color: #22c55e;
+}
+
+.rule-text {
+  flex: 1;
   word-break: break-word;
+}
+
+.rule-text.tech-mode {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.rule-kw {
+  font-weight: 700;
+  color: var(--med-blue-dark);
+}
+
+.rule-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.rule-class-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+}
+
+.rule-class-y {
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
+}
+
+.rule-class-n {
+  background: var(--status-ok-bg);
+  color: var(--status-ok-text);
+}
+
+.rule-weight {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+}
+
+.rule-empty {
+  background: var(--card-subtle);
+  border: 1px dashed var(--border-color);
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Pätička */
+.footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  line-height: 1.5;
 }
 
 .hidden {
