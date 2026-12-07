@@ -63,7 +63,7 @@ if __name__ == "__main__":
 
     # 1. Príprava dát (sample_size=None načíta celý dataset)
     train_df, test_df = prepare_data(
-        csv_path='smoking_driking_dataset_Ver01.csv',
+        csv_path='data/smoking_driking_dataset_Ver01.csv',
         sample_size=None,
         seed=42
     )
