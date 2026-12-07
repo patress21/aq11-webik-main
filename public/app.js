@@ -32,7 +32,7 @@ const PRESETS = {
 // Mapovanie interných hodnôt na čitateľné slovenské popisky a klinickú úroveň
 const LABELS_MAP = {
   sex: {
-    title: 'POHLAVIE',
+    title: 'Pohlavie',
     readableAttr: 'Pohlavie',
     values: {
       Muz: { text: 'Muž', level: 'neutral' },
@@ -40,7 +40,7 @@ const LABELS_MAP = {
     }
   },
   age: {
-    title: 'VEK',
+    title: 'Vek',
     readableAttr: 'Vek',
     values: {
       mlady: { text: 'Mladý (< 35)', short: 'mladý', level: 'neutral' },
@@ -58,7 +58,7 @@ const LABELS_MAP = {
     }
   },
   hemoglobin: {
-    title: 'HEMOGLOBÍN',
+    title: 'Hemoglobín',
     readableAttr: 'Hemoglobín',
     values: {
       nizky: { text: 'Nízky', short: 'nízky', level: 'danger' },
@@ -67,7 +67,7 @@ const LABELS_MAP = {
     }
   },
   triglyceride: {
-    title: 'TRIGLYCERIDY',
+    title: 'Triglyceridy',
     readableAttr: 'Triglyceridy',
     values: {
       normalne: { text: 'Normálne', short: 'normálne', level: 'ok' },
@@ -76,7 +76,7 @@ const LABELS_MAP = {
     }
   },
   SMK_stat_type_cd: {
-    title: 'FAJČENIE',
+    title: 'Fajčenie',
     readableAttr: 'Fajčenie',
     values: {
       nefajciar: { text: 'Nefajčiar', short: 'nefajčiar', level: 'ok' },
@@ -177,7 +177,7 @@ function predictOne(example) {
   };
 }
 
-// Vykreslenie profilu so semaforovým zvýraznením
+// Vykreslenie kategórií profilu
 function renderDiscretizedProfile(patient) {
   const grid = document.getElementById('discretized-grid');
   grid.innerHTML = '';
@@ -187,13 +187,14 @@ function renderDiscretizedProfile(patient) {
     const title = attrInfo ? attrInfo.title : key;
     const valInfo = attrInfo && attrInfo.values[value] ? attrInfo.values[value] : { text: value, level: 'neutral' };
 
-    const chip = document.createElement('div');
-    chip.className = `chip-item chip-${valInfo.level}`;
-    chip.innerHTML = `
-      <span class="chip-title">${title}</span>
-      <span class="chip-value">${valInfo.text}</span>
-    `;
-    grid.appendChild(chip);
+    const item = document.createElement('div');
+    item.className = `profile-item profile-item-${valInfo.level}`;
+    const term = document.createElement('dt');
+    term.textContent = title;
+    const description = document.createElement('dd');
+    description.textContent = valInfo.text;
+    item.append(term, description);
+    grid.appendChild(item);
   }
 }
 
@@ -254,7 +255,7 @@ function renderRules() {
   matched.slice(0, 10).forEach((rule) => {
     const li = document.createElement('li');
     const isY = rule.class === 'Y';
-    li.className = `rule-item ${isY ? 'rule-y' : 'rule-n'}`;
+    li.className = 'rule-item';
 
     li.innerHTML = `
       <span class="rule-text ${techMode ? 'tech-mode' : ''}">${buildRuleHtml(rule, techMode)}</span>
@@ -310,21 +311,18 @@ function evaluateForm(shouldScroll = true) {
   lastEvaluation = { patient, ...result };
 
   const resultCard = document.getElementById('result-card');
-  const badge = document.getElementById('status-badge');
-  const isDrinker = result.pred === 'Y';
-
-  resultCard.classList.remove('hidden', 'result-danger', 'result-success');
-  resultCard.classList.add(isDrinker ? 'result-danger' : 'result-success');
-
-  badge.textContent = isDrinker ? 'PIJE ALKOHOL (Trieda: Y)' : 'NEPIJE ALKOHOL (Trieda: N)';
-  badge.className = `badge ${isDrinker ? 'badge-danger' : 'badge-success'}`;
+  const verdict = document.getElementById('result-verdict');
+  verdict.dataset.class = result.pred;
+  verdict.textContent = result.pred === 'Y' ? 'Pije alkohol (Y)' : 'Nepije alkohol (N)';
+  resultCard.hidden = false;
 
   renderScoreBox(result.scoreY, result.scoreN, result.matched.length);
   renderDiscretizedProfile(patient);
   renderRules();
 
   if (shouldScroll) {
-    resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    document.getElementById('result-title').focus({ preventScroll: true });
+    resultCard.scrollIntoView();
   }
 }
 
